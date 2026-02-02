@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 - Page Not Found</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(0, #202239, #8595ac);
+        overflow: hidden;
+      }
+
+      ::selection {
+        background: #cdd4de;
+      }
+
+      .page {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        font-family: Roboto, sans-serif;
+        background: #0d0c1e;
+        overflow: hidden;
+      }
+
+      .content {
+        text-align: center;
+        padding-top: 200px;
+        color: #cdd4de;
+        position: relative;
+        z-index: 10;
+      }
+
+      .content h1 {
+        font-weight: 900;
+        font-size: 165px;
+        line-height: 1;
+        margin-bottom: -10px;
+        opacity: 0.5;
+        color: #cdd4de;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      }
+
+      .content h2 {
+        font-weight: 700;
+        font-size: 34px;
+        margin-bottom: 6px;
+        opacity: 0.85;
+        color: #cdd4de;
+      }
+
+      .content p {
+        font-weight: 300;
+        font-size: 14px;
+        opacity: 0.7;
+        margin-bottom: 40px;
+        color: #cdd4de;
+      }
+
+      .content a {
+        display: inline-block;
+        font-weight: 300;
+        font-size: 12px;
+        text-transform: uppercase;
+        border: 1px solid #cdd4de;
+        padding: 8px 14px;
+        border-radius: 4px;
+        opacity: 0.4;
+        cursor: pointer;
+        color: #cdd4de;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .content a:hover {
+        opacity: 0.8;
+        border-color: #ffffff;
+      }
+
+      img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        object-fit: cover;
+        transform: scale(1.1);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <img src="http://www.supah.it/dribbble/008/008.jpg" />
+
+      <div class="content">
+        <h1>404</h1>
+        <h2>Page not found</h2>
+        <p>I tried to catch some fog, but i mist</p>
+        <a href="/">back to home</a>
+      </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+      var lFollowX = 0,
+        lFollowY = 0,
+        x = 0,
+        y = 0,
+        friction = 1 / 30;
+
+      function animate() {
+        x += (lFollowX - x) * friction;
+        y += (lFollowY - y) * friction;
+        translate = "translate(" + x + "px, " + y + "px) scale(1.1)";
+        $("img").css({
+          "-webkit-transform": translate,
+          "-moz-transform": translate,
+          transform: translate,
+        });
+        window.requestAnimationFrame(animate);
+      }
+
+      $(window).on("mousemove click", function (e) {
+        var lMouseX = Math.max(
+          -100,
+          Math.min(100, $(window).width() / 2 - e.clientX),
+        );
+        var lMouseY = Math.max(
+          -100,
+          Math.min(100, $(window).height() / 2 - e.clientY),
+        );
+        lFollowX = (20 * lMouseX) / 100;
+        lFollowY = (10 * lMouseY) / 100;
+      });
+
+      animate();
+    </script>
+  </body>
+</html>
