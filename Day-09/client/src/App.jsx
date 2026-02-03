@@ -9,66 +9,62 @@ const App = () => {
   const [formData, setFormData] = useState({ title: "", description: "" });
   const [selectedNote, setSelectedNote] = useState(null);
 
-  let fetchNotes = () => {
+  useEffect(() => {
+    fetchNotes();
+  }, []);
+
+  const fetchNotes = () => {
     axios
-      .get("http://localhost:3000/api/notes")
+      .get("/api/notes")
       .then((res) => {
-        setNotes(res.data.note);
+        const data = res.data.note || res.data || [];
+        setNotes(Array.isArray(data) ? data : []);
       })
       .catch((error) => {
-        console.log("Error loading get request", error);
+        setNotes([]);
       });
   };
 
-  let createNotes = (e) => {
+  const createNotes = (e) => {
     e.preventDefault();
     const { title, description } = e.target.elements;
 
     axios
-      .post("http://localhost:3000/api/notes", {
+      .post("/api/notes", {
         title: title.value,
         description: description.value,
       })
-      .then((res) => {
+      .then(() => {
         setFormData({ title: "", description: "" });
         setShowForm(false);
         fetchNotes();
       })
-      .catch((error) => {
-        console.log("error", error);
-      });
+      .catch((error) => {});
   };
 
-  let deleteNotes = (id) => {
+  const deleteNotes = (id) => {
     axios
-      .delete(`http://localhost:3000/api/notes/` + id)
-      .then((res) => {
+      .delete(`/api/notes/${id}`)
+      .then(() => {
         fetchNotes();
       })
-      .catch((error) => {
-        console.log("error", error);
-      });
+      .catch((error) => {});
   };
 
-  let updateNotes = (e) => {
+  const updateNotes = (e) => {
     e.preventDefault();
     const { title, description } = e.target.elements;
 
     axios
-      .patch(`http://localhost:3000/api/notes/` + selectedNote._id, {
+      .patch(`/api/notes/${selectedNote._id}`, {
         description: description.value,
       })
-      .then((res) => {
+      .then(() => {
         setShowUpdateForm(false);
         fetchNotes();
       })
-      .catch((error) => {
-        console.log("error", error);
-      });
+      .catch((error) => {});
   };
-  useEffect(() => {
-    fetchNotes();
-  }, []);
 
   return (
     <div className="min-h-screen bg-linear-to-br from-slate-900 via-slate-800 to-slate-900 overflow-hidden">
